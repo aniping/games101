@@ -8,7 +8,7 @@ SET(LIBRARY_OUTPUT_PATH "${PROJECT_SOURCE_DIR}/build")
 
 include_directories("I:/clion/Games/101/eigen-5.0.0/")
 
-set(CMAKE_PREFIX_PATH "I:/clion/Games/101/opencv-4.12.0/build")
+set(CMAKE_PREFIX_PATH "I:/clion/Games/101/opencv-4.12.0")
 find_package(OpenCV REQUIRED)
 include_directories(${OpenCV_INCLUDE_DIRS})
 
@@ -19,7 +19,7 @@ target_link_libraries(
     ${OpenCV_LIBS}
 )
 
-file(GLOB OPENCV_DLLS "I:/clion/Games/101/opencv-4.12.0/build/bin/*.dll")
+file(GLOB OPENCV_DLLS "I:/clion/Games/101/opencv-4.12.0/x64/mingw/bin/*.dll")
 
 file(
     COPY ${OPENCV_DLLS}
