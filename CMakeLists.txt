@@ -1,7 +1,6 @@
-cmake_minimum_required (VERSION 2.8.11)
-project (Transformation)
+cmake_minimum_required(VERSION 3.10)
+project(Homework)
 
+set(CMAKE_CXX_STANDARD 17)
 
-include_directories("I:/clion/Games/101/eigen-5.0.0/")
-
-add_executable (Transformation main.cpp)
+add_subdirectory(Hw1)
