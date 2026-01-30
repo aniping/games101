@@ -38,43 +38,22 @@ Eigen::Matrix4f get_model_matrix(float rotation_angle)
 
 Eigen::Matrix4f get_projection_matrix(float eye_fov, float aspect_ratio, float zNear, float zFar)
 {
-    // Students will implement this function
+    // TODO: Copy-paste your implementation from the previous assignment.
+    auto halfHeight = zNear * tan(eye_fov / 2 / 180 * MY_PI);
+    auto halfWidth = aspect_ratio * halfHeight;
 
-    Eigen::Matrix4f projection = Eigen::Matrix4f::Identity();
+    Eigen::Matrix4f projection;
+    projection << -zNear, 0.0f, 0.0f, 0.0f,
+                  0.0f, -zNear, 0.0f, 0.0f,
+                  0.0f, 0.0f, -zNear - zFar, -zNear * zFar,
+                  0.0f, 0.0f, 1.0f, 0.0f;
+    Eigen::Matrix4f cube;
+    cube << 1 / halfWidth, 0.0f, 0.0f, 0.0f,
+            0.0f, 1 / halfHeight, 0.0f, 0.0f,
+            0.0f, 0.0f, 2 / (zFar - zNear), (zNear + zFar) / 2,
+            0.0f, 0.0f, 0.0f, 1.0f;
 
-    // TODO: Implement this function
-    // Create the projection matrix for the given parameters.
-    // Then return it.
-    // Students will implement this function
-
-    Eigen::Matrix4f orthographicM1 = Eigen::Matrix4f::Zero();
-    Eigen::Matrix4f orthographicM2 = Eigen::Matrix4f::Identity();
-    Eigen::Matrix4f orthographic;
-    Eigen::Matrix4f persp2ortho = Eigen::Matrix4f::Zero();
-    float t = std::abs(zNear) * tan(eye_fov / 2 / 180 * MY_PI);//没有转换成弧度值
-    float r = aspect_ratio * t;
-    //M1:
-    orthographicM1(0, 0) = 1 / r; //2 / r - l;
-    orthographicM1(1, 1) = 1 / t;
-    orthographicM1(2, 2) = 2 / std::abs(zNear - zFar);//一开始写成了1/...
-    orthographicM1(3, 3) = 1.0;//这里一开始写成了3，2
-
-    //M2:
-    //orthographicM2.topLeftCorner(3, 3).setIdentity();//这里一开始写成了setZero
-    //orthographicM2(3, 3) = 1.0;//这里一开始写成了3，2
-    orthographicM2(2, 3) = -(zNear + zFar) / 2;//一开始写成了0，3
-    //persp2ortho:
-    persp2ortho(0, 0) = zNear;
-    persp2ortho(1, 1) = zNear;
-    persp2ortho(3, 2) = 1.0;//一开始写成了2，3
-    persp2ortho(2, 2) = zNear + zFar;
-    persp2ortho(2, 3) = -zNear * zFar;
-
-    orthographic = orthographicM1 * orthographicM2;
-    projection = orthographic * persp2ortho;
-
-
-    return projection;
+    return cube * projection;
 }
 
 int main(int argc, const char** argv)
@@ -97,7 +76,7 @@ int main(int argc, const char** argv)
 
     Eigen::Vector3f eye_pos = {0, 0, 5};
 
-    std::vector<Eigen::Vector3f> pos{{2, 0, -2}, {0, 2, -2}, {-2, 0, -2}};
+    std::vector<Eigen::Vector3f> pos{{2, 1, -2}, {0, 2, -2}, {-2, 0, -2}};
 
     std::vector<Eigen::Vector3i> ind{{0, 1, 2}};
 

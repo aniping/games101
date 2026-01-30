@@ -13,9 +13,9 @@ find_package(OpenCV REQUIRED)
 include_directories(${OpenCV_INCLUDE_DIRS})
 
 
-add_executable(Rasterizer main.cpp rasterizer.hpp rasterizer.cpp Triangle.hpp Triangle.cpp)
+add_executable(${PROJECT_NAME} main.cpp rasterizer.hpp rasterizer.cpp Triangle.hpp Triangle.cpp)
 target_link_libraries(
-    Rasterizer
+    ${PROJECT_NAME}
     ${OpenCV_LIBS}
 )
 
